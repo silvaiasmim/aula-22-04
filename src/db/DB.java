@@ -10,16 +10,16 @@ import java.util.Properties;
 
 public class DB {
 
-    public static Connection coon = null;
+    public static Connection conn = null;
 
     public static Connection getConnection() {
-        if(coon == null){
+        if(conn == null){
             try {
                 Properties props = loadProperties();
 
                 String url = props.getProperty("dburl");
 
-                coon = DriverManager.getConnection(url, props);
+                conn = DriverManager.getConnection(url, props);
 
             }catch (SQLException e){
                     throw new DbException(e.getMessage());
@@ -27,7 +27,17 @@ public class DB {
 
         }
 
-        return  coon;
+        return  conn;
+    }
+    public static void closeConnection(){
+        if(conn != null){
+            try {
+                conn.close();
+            } catch (Exception e) {
+                throw new DbException(e.getMessage());
+            }
+
+        }
     }
     public static Properties loadProperties(){
 
